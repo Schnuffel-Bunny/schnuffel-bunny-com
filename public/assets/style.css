@@ -1,0 +1,434 @@
+@charset "utf-8";
+
+@keyframes cloudDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -1024px 0;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
+  background-color: #7cc9f5;
+  background-image: url("./cloud_bg.png");
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  animation: cloudDrift 60s infinite linear;
+  font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+  color: #222;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+}
+
+a {
+  color: #1463a8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+area:focus-visible {
+  outline: 2px solid #ff9800;
+  outline-offset: 2px;
+}
+
+img {
+  border: 0;
+  vertical-align: middle;
+}
+
+area {
+  cursor: pointer;
+}
+
+/* Full-viewport meadow backdrop (matches original .gridContainer) */
+.scene {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-image: url("./footer_bg_index.png");
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header logo */
+.site-header {
+  text-align: center;
+  width: 100%;
+  padding: 0;
+}
+
+.site-header a {
+  display: inline-block;
+}
+
+.site-header img {
+  max-width: min(454px, 92vw);
+  height: auto;
+}
+
+/* Mobile & tablet navigation bar (<= 768px) */
+.mobile-nav {
+  text-align: center;
+  padding: 0 8px 12px;
+}
+
+.mobile-nav-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.mobile-nav-top a,
+.mobile-nav-top span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-nav-top img {
+  height: auto;
+  transition: transform 0.15s ease;
+}
+
+.mobile-nav-top a:hover img {
+  transform: scale(1.06);
+}
+
+.mobile-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.mobile-subnav a {
+  display: inline-block;
+  flex: 0 1 auto;
+}
+
+.mobile-subnav img {
+  max-width: 100%;
+  width: clamp(68px, 18vw, 132px);
+  height: auto;
+  transition: transform 0.15s ease;
+}
+
+.mobile-subnav a:hover img {
+  transform: scale(1.05);
+}
+
+/* Desktop wooden signpost navigation (far left, matching original #div3) */
+.desktop-nav {
+  display: none;
+  flex: 0 0 175px;
+  width: 175px;
+}
+
+.desktop-nav img {
+  display: block;
+  width: 175px;
+  height: 627px;
+}
+
+/* Main stage */
+.stage {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0 16px 24px;
+}
+
+/* Home welcome artwork */
+.welcome-stage {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 8px 0 6px;
+  width: 100%;
+}
+
+.welcome-stage img {
+  width: 55%;
+  max-width: 360px;
+  height: auto;
+}
+
+@media only screen and (max-width: 379px) {
+  .welcome-stage img {
+    width: 48%;
+  }
+}
+
+/* Apps page */
+.apps-content {
+  width: 100%;
+  max-width: 720px;
+  padding: 8px 0 28px;
+}
+
+.app-group {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.app-group:last-child {
+  margin-bottom: 0;
+}
+
+.app-headline {
+  margin-bottom: 12px;
+}
+
+.app-headline img {
+  max-width: min(280px, 84vw);
+  height: auto;
+}
+
+.app-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.app-icons a {
+  display: inline-block;
+  border-radius: 6px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.app-icons a:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: brightness(1.05);
+}
+
+.app-icons img {
+  width: 96px;
+  height: 96px;
+  border-radius: 6px;
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Translucent info cards (Imprint, Backups, 404) */
+.info-card {
+  width: 100%;
+  max-width: 680px;
+  margin: 8px auto 24px;
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 0 15px 0 rgba(51, 51, 51, 0.45);
+  border-radius: 15px;
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #1f2937;
+}
+
+.info-card h1 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #1b4332;
+}
+
+.info-card h2 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  color: #1b4332;
+}
+
+.info-card p {
+  margin: 0 0 10px;
+}
+
+.info-card p:last-child {
+  margin-bottom: 0;
+}
+
+.info-card ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.info-card li {
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+/* Links page (wooden boards) */
+.links-board-section {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.links-board-title {
+  margin-bottom: 12px;
+}
+
+.links-board-title img {
+  width: 160px;
+  height: auto;
+}
+
+.links-board-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.wood-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 48px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transition: transform 0.15s ease;
+}
+
+.wood-btn:hover {
+  transform: scale(1.06);
+  text-decoration: none;
+}
+
+.wood-btn.board-1 {
+  background-image: url("./Woodboard1.png");
+}
+
+.wood-btn.board-2 {
+  background-image: url("./Woodboard2.png");
+}
+
+.wood-btn img {
+  max-width: 88%;
+  max-height: 36px;
+  height: auto;
+}
+
+.plain-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.plain-link-btn:hover {
+  transform: scale(1.06);
+}
+
+.plain-link-btn img {
+  height: 46px;
+  width: auto;
+}
+
+/* Desktop layout (>= 769px): faithful to original Schnuffel Bunny composition */
+@media only screen and (min-width: 769px) {
+  .mobile-nav {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stage {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 30px;
+    padding: 0 24px 0 0;
+  }
+
+  /* Home: signpost pinned at far-left bottom edge, Schnuffel standing in front of his green burrow hill */
+  .stage--home {
+    align-items: flex-end;
+    padding-bottom: 0;
+  }
+
+  .stage--home .desktop-nav {
+    margin-left: 0;
+    margin-bottom: 0;
+  }
+
+  .stage--home .welcome-stage {
+    position: absolute;
+    left: clamp(205px, 21.5vw, 440px);
+    bottom: 24px;
+    width: 360px;
+    padding: 0;
+    display: block;
+    z-index: 1;
+  }
+
+  .stage--home .welcome-stage img {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .apps-content {
+    flex: 1 1 auto;
+    max-width: none;
+    padding: 24px 0 40px;
+  }
+
+  .app-group {
+    text-align: left;
+  }
+
+  .app-icons {
+    justify-content: flex-start;
+  }
+
+  .info-card {
+    flex: 0 1 680px;
+    margin: 16px 0 32px;
+  }
+}

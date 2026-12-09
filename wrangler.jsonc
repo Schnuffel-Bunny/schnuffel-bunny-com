@@ -1,0 +1,11 @@
+{
+  "name": "schnuffel-bunny-com-worker",
+  "compatibility_date": "2026-11-08",
+  "workers_dev": false,
+  "preview_urls": true,
+  "routes": [{ "pattern": "schnuffel-bunny.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
